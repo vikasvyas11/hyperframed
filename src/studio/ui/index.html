@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>HyperFramed Studio</title>
+  <link rel="stylesheet" href="/studio.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot"></span>
+      <strong>HyperFramed</strong>
+      <span class="badge" id="compBadge">1920×1080 · 30fps</span>
+    </div>
+    <div class="transport">
+      <button id="btnStart" title="Go to start (Home)">⏮</button>
+      <button id="btnPrevFrame" title="Previous frame (←)">◀</button>
+      <button id="btnPlay" class="primary" title="Play / Pause (Space)">▶ Play</button>
+      <button id="btnNextFrame" title="Next frame (→)">▶</button>
+      <span class="timecode" id="timecode">00:00.00 / 00:00.00</span>
+    </div>
+    <div class="actions">
+      <button id="btnAddText">+ Text</button>
+      <button id="btnAddBox">+ Box</button>
+      <button id="btnToggleCode">Code</button>
+      <button id="btnSave">Save (Ctrl+S)</button>
+      <button id="btnRender" class="accent">Render MP4</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="stage-pane">
+      <div class="stage-wrap" id="stageWrap">
+        <div class="stage-box" id="stageBox">
+          <iframe id="previewFrame" src="/project/index.html"></iframe>
+        </div>
+      </div>
+      <div class="status-bar" id="statusBar">Ready · Click a clip on the timeline to edit</div>
+    </section>
+
+    <aside class="inspector" id="inspector">
+      <h3>Clip Inspector</h3>
+      <div id="noSelection" class="muted">Select a clip on the timeline to edit its timing, text, and styles.</div>
+      <div id="propForm" class="prop-form hidden">
+        <label>ID <input id="propId" type="text" readonly></label>
+        <label>Label <input id="propLabel" type="text"></label>
+        <div class="row2">
+          <label>Start (s) <input id="propStart" type="number" step="0.1" min="0"></label>
+          <label>Duration (s) <input id="propDuration" type="number" step="0.1" min="0.1"></label>
+        </div>
+        <div class="row2">
+          <label>Track <input id="propTrack" type="number" min="1" max="8"></label>
+          <label>Transition
+            <select id="propTransition">
+              <option value="none">none</option>
+              <option value="fade">fade</option>
+              <option value="slide-up">slide-up</option>
+            </select>
+          </label>
+        </div>
+        <label>Text / Inner HTML <textarea id="propHtml" rows="3"></textarea></label>
+        <div class="row2">
+          <label>Left / X <input id="propLeft" type="text" placeholder="e.g. 120px"></label>
+          <label>Top / Y <input id="propTop" type="text" placeholder="e.g. 180px"></label>
+        </div>
+        <div class="row2">
+          <label>Font Size <input id="propFontSize" type="text" placeholder="e.g. 64px"></label>
+          <label>Color <input id="propColor" type="text" placeholder="#ffffff"></label>
+        </div>
+        <div class="row2">
+          <label>Background <input id="propBg" type="text" placeholder="transparent"></label>
+          <label>Opacity <input id="propOpacity" type="number" step="0.05" min="0" max="1"></label>
+        </div>
+        <div class="row2">
+          <button id="btnDuplicate">Duplicate</button>
+          <button id="btnDelete" class="danger">Delete Clip</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <section class="code-drawer hidden" id="codeDrawer">
+    <div class="code-header">
+      <span>Raw <code>index.html</code></span>
+      <button id="btnApplyCode">Apply HTML & Reload</button>
+    </div>
+    <textarea id="rawHtmlEditor" spellcheck="false"></textarea>
+  </section>
+
+  <section class="timeline-pane">
+    <div class="ruler" id="ruler"></div>
+    <div class="tracks" id="tracks"></div>
+    <div class="playhead" id="playhead"></div>
+  </section>
+
+  <script src="/studio.js"></script>
+</body>
+</html>

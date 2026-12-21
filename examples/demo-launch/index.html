@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>HyperFramed Launch Demo</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #070a12; overflow: hidden; font-family: Inter, system-ui, sans-serif; }
+    .stage {
+      position: relative; width: 1280px; height: 720px; overflow: hidden;
+      background: radial-gradient(circle at 75% 25%, rgba(255, 107, 44, 0.25), transparent 55%),
+                  linear-gradient(135deg, #070a12 0%, #101728 100%);
+    }
+  </style>
+</head>
+<body>
+  <section class="stage" data-composition-id="demo-launch" data-width="1280" data-height="720" data-fps="30" data-duration="3">
+    <canvas id="bg_wave" data-start="0" data-duration="3" data-track="1" data-label="Wave Canvas"
+            width="1280" height="720" style="position: absolute; left: 0; top: 0;"></canvas>
+
+    <div id="badge" data-start="0" data-duration="1.6" data-track="2" data-label="Badge" data-transition="fade"
+         style="position: absolute; left: 96px; top: 180px; padding: 10px 22px; border-radius: 999px; background: rgba(255,107,44,0.18); border: 1px solid #ff6b2c; color: #ff9a6c; font-size: 22px; font-weight: 700;">
+      OPEN-SOURCE HTML VIDEO ENGINE
+    </div>
+
+    <div id="headline" data-start="0.15" data-duration="1.65" data-track="3" data-label="Headline" data-transition="slide-up"
+         style="position: absolute; left: 96px; top: 245px; font-size: 86px; font-weight: 900; color: #ffffff; line-height: 1.04;">
+      HyperFramed
+    </div>
+
+    <div id="sub" data-start="0.35" data-duration="1.45" data-track="4" data-label="Subtitle" data-transition="fade"
+         style="position: absolute; left: 96px; top: 360px; font-size: 34px; font-weight: 500; color: #a9b8d4;">
+      Write HTML. Edit in Studio. Render deterministic MP4.
+    </div>
+
+    <div id="outro" data-start="1.8" data-duration="1.2" data-track="3" data-label="Outro Card" data-transition="slide-up"
+         style="position: absolute; left: 96px; top: 260px; padding: 28px 44px; border-radius: 18px; background: #ff6b2c; color: #ffffff; font-size: 54px; font-weight: 800;">
+      Fully Editable Timeline
+    </div>
+  </section>
+
+  <script>
+    window.addEventListener("load", () => {
+      const canvas = document.getElementById("bg_wave");
+      const ctx = canvas.getContext("2d");
+      if (window.__hyperframed) {
+        window.__hyperframed.registerFrameSource({
+          element: canvas,
+          render(t) {
+            ctx.clearRect(0, 0, 1280, 720);
+            ctx.strokeStyle = "rgba(255, 214, 10, 0.22)";
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            for (let x = 0; x <= 1280; x += 24) {
+              const y = 540 + Math.sin(x * 0.008 + t * 4.5) * 42;
+              if (x === 0) ctx.moveTo(x, y);
+              else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "name": "hyperframed",
+  "version": "1.0.0",
+  "description": "Editable HTML/CSS/JS-to-video engine and visual NLE Studio for AI agents and manual editing.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "hyperframed": "./bin/hyperframed.js"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "studio": "node ./bin/hyperframed.js studio",
+    "render": "node ./bin/hyperframed.js render",
+    "inspect": "node ./bin/hyperframed.js inspect",
+    "lint": "node ./bin/hyperframed.js lint"
+  },
+  "keywords": [
+    "video",
+    "html-to-video",
+    "studio",
+    "nle",
+    "ffmpeg",
+    "animation",
+    "agents"
+  ]
+}
